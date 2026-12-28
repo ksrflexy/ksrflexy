@@ -8,7 +8,10 @@ Windows için masaüstü araçları, ASP.NET Core ile web uygulamaları gelişti
 
 ## [Flexy Desktop ↗](https://github.com/ksrflexy/Flexy-Desktop)
 
-Windows için yedi bağımsız araç. Dosyaları boyutlarına göre haritala, masaüstüne bir kısayol çubuğu ekle veya tek tek uygulamaların sesini ayarla.
+Windows için dokuz bağımsız araç. Yeni eklediğim iki projede ağ iletişimi ve dosya aktarımı üzerine çalıştım.
+
+- [Flexy Connect](https://github.com/ksrflexy/Flexy-Desktop/blob/main/src/Connect.cs) ile aynı ağdaki iki bilgisayar arasında dosya aktarabilirsin. Uygulama alıcının onayını alır ve dosyayı kaydetmeden önce bütünlüğünü kontrol eder.
+- [Flexy API Studio](https://github.com/ksrflexy/Flexy-Desktop/blob/main/src/ApiStudio.cs) ile yerel bir ASP.NET Core API’sine istek gönderip JSON yanıtını, başlıkları ve yanıt süresini inceleyebilirsin.
 
 [![Flexy Monitor • örnek verilerle performans ekranı](https://raw.githubusercontent.com/ksrflexy/Flexy-Desktop/main/docs/Monitor.png)](https://github.com/ksrflexy/Flexy-Desktop)
 
