@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Teklif Defteri</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3efe7;
+      color: #222735;
+      font: 16px system-ui;
+    }
+    main {
+      width: min(900px, 96%);
+      margin: 30px auto;
+      padding: 4%;
+      background: white;
+      border-top: 7px solid #5243bf;
+    }
+    header,
+    footer,
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    b {
+      color: #5341ba;
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+    h1 {
+      font: bold clamp(32px, 5vw, 52px) Georgia;
+      margin: 34px 0 24px;
+      letter-spacing: -2px;
+    }
+    input,
+    button {
+      font: inherit;
+      padding: 12px;
+      border: 0;
+      border-radius: 6px;
+      min-width: 0;
+      width: 100%;
+      background: #f5f5fa;
+      color: inherit;
+    }
+    button {
+      width: auto;
+      background: #eeeaff;
+      color: #4938b1;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #ddd6ff;
+    }
+    header button {
+      background: #5243bf;
+      color: white;
+    }
+    label {
+      flex: 1;
+      min-width: 120px;
+      font-size: 14px;
+    }
+    label input {
+      margin-top: 6px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 3fr 1fr 1.6fr 36px;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .row button {
+      padding: 2px;
+    }
+    aside {
+      margin-top: 36px;
+      font-size: 13px;
+      color: #67657d;
+    }
+    footer {
+      border-top: 1px solid #ddd;
+      margin-top: 28px;
+      padding-top: 22px;
+    }
+    footer label {
+      flex: none;
+      width: 130px;
+    }
+    article {
+      text-align: right;
+      line-height: 1.8;
+    }
+    strong {
+      display: block;
+      font-size: 27px;
+      color: #5243bf;
+    }
+    p {
+      color: #777;
+      font-size: 13px;
+    }
+    @media print {
+      body,
+      main,
+      input {
+        background: white;
+      }
+      button,
+      p {
+        display: none;
+      }
+      main {
+        margin: 0;
+        width: 100%;
+      }
+      .row {
+        break-inside: avoid;
+      }
+      input {
+        padding: 3px;
+      }
+    }
+  </style>
+  <main>
+    <form>
+      <header>
+        <b>◩ &nbsp; TEKLİF DEFTERİ</b><button>Yazdır / PDF ↓</button>
+      </header>
+      <h1>Proje teklifi</h1>
+      <section>
+        <label
+          >Hazırlayan<input
+            maxlength="24"
+            value="Batuhan Keser"
+            required /></label
+        ><label
+          >Müşteri<input
+            maxlength="24"
+            placeholder="Firma adı"
+            required /></label
+        ><label>Tarih<input type="date" required /></label>
+      </section>
+      <aside class="row">
+        <span>Hizmet</span><span>Adet</span><span>Birim ₺</span>
+      </aside>
+      <div id="items"></div>
+      <button type="button" id="add">＋ Hizmet ekle</button>
+      <footer>
+        <label
+          >Ek oran (%)<input
+            id="rate"
+            type="number"
+            min="0"
+            max="100"
+            step=".01"
+            value="0"
+            required
+        /></label>
+        <article aria-live="polite"></article>
+      </footer>
+      <p>
+        Örnek tutarları düzenle. PDF için yazdırma ekranında PDF olarak kaydet
+        seçeneğini kullan. Sayfa kapandığında bilgiler silinir.
+      </p>
+    </form>
+  </main>
+  <template
+    ><div class="row">
+      <input aria-label="Hizmet" maxlength="30" required /><input
+        aria-label="Adet"
+        type="number"
+        min="1"
+        max="999"
+        value="1"
+        required
+      /><input
+        aria-label="Birim fiyat"
+        type="number"
+        min="0"
+        max="99999999"
+        step=".01"
+        required
+      /><button type="button" aria-label="Satırı sil">×</button>
+    </div></template
+  >
+  <script>
+    const $ = (s) => document.querySelector(s),
+      items = $("#items");
+    const now = new Date();
+    $("input[type=date]").value = new Date(
+      +now - now.getTimezoneOffset() * 60000,
+    )
+      .toISOString()
+      .slice(0, 10);
+    const money = (n) =>
+      (n / 100).toLocaleString("tr-TR", { style: "currency", currency: "TRY" });
+    function update() {
+      let total = 0;
+      for (const row of items.children) {
+        const [, qty, price, remove] = row.children;
+        remove.disabled = items.childElementCount === 1;
+        total += Math.round(Number(price.value) * 100) * Number(qty.value);
+      }
+      const fee = Math.round((total * Number($("#rate").value)) / 100);
+      $("article").innerHTML = $("input[type=number]:invalid")
+        ? "Tutar ve oranları kontrol et."
+        : "Ara toplam &nbsp; " +
+          money(total) +
+          "<br>Ek tutar &nbsp; " +
+          money(fee) +
+          "<strong>Toplam &nbsp; " +
+          money(total + fee) +
+          "</strong>";
+    }
+    function add(name = "", cost = 0) {
+      const row = $("template").content.firstElementChild.cloneNode(true);
+      row.children[0].value = name;
+      row.children[2].value = cost;
+      row.lastElementChild.onclick = () => {
+        row.remove();
+        update();
+      };
+      items.append(row);
+      update();
+    }
+    $("#add").onclick = () => add();
+    $("form").oninput = update;
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      window.print();
+    };
+    add("Arayüz tasarımı", 3500);
+    add("Web geliştirme", 6500);
+  </script>
+</html>

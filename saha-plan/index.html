@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Saha Plan • Rezervasyon</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c201e;
+      color: #eefbf3;
+      font: 16px system-ui;
+    }
+    main {
+      width: min(960px, 92%);
+      margin: auto;
+    }
+    header,
+    section,
+    article {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid #36504b;
+    }
+    b,
+    h1 {
+      letter-spacing: -0.04em;
+    }
+    b {
+      font-size: 24px;
+    }
+    i,
+    small {
+      color: #bdfa71;
+    }
+    small {
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 58px);
+      margin: 8px 0;
+    }
+    section {
+      margin: 42px 0 20px;
+    }
+    input,
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #44615a;
+      padding: 13px;
+      border-radius: 10px;
+      background: #17332e;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #bcfa71;
+      color: #102722;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    #grid button {
+      padding: 22px 4px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    button:disabled {
+      background: #302f29;
+      color: #f7bb87;
+      cursor: default;
+    }
+    span {
+      display: block;
+      font: 14px system-ui;
+      margin-top: 6px;
+    }
+    form,
+    article {
+      margin-top: 18px;
+      padding: 18px;
+      background: #12302a;
+      border-radius: 14px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input {
+      min-width: 0;
+    }
+    form input {
+      flex: 1;
+    }
+    form button {
+      background: #bcfa71;
+      color: #102722;
+      font-weight: bold;
+    }
+    p {
+      color: #a4bfb8;
+    }
+    h2 {
+      margin-top: 34px;
+    }
+    output {
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+  <main>
+    <header>
+      <b><i>◈</i> Saha Plan</b><small>REZERVASYON PANELİ</small>
+    </header>
+    <section>
+      <div>
+        <small id="count"></small>
+        <h1>Günlük program</h1>
+      </div>
+      <div>
+        <select aria-label="Saha" id="pitch">
+          <option>Saha 1</option>
+          <option>Saha 2</option>
+        </select>
+        <input aria-label="Tarih" type="date" id="day" required />
+      </div>
+    </section>
+    <div id="grid"></div>
+    <form>
+      <strong id="hour"></strong
+      ><input
+        aria-label="Takım adı"
+        placeholder="Takım adı"
+        maxlength="36"
+        required
+      /><button>Ayır →</button>
+    </form>
+    <output role="status"></output>
+    <h2>Rezervasyonlar</h2>
+    <div id="list"></div>
+    <p>Yerel demo · Her seans 60 dakika. Yalnızca örnek takım adları kullan.</p>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      day = $("#day"),
+      pitch = $("#pitch"),
+      team = $("form input");
+    const now = new Date();
+    day.value = day.min = new Date(+now - now.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 10);
+    const key = () => "saha:" + day.value + ":" + pitch.value;
+    const read = () => JSON.parse(localStorage.getItem(key()) || "{}");
+    let selected;
+    function save(data, msg) {
+      try {
+        localStorage.setItem(key(), JSON.stringify(data));
+        render();
+        $("output").textContent = msg;
+      } catch {
+        $("output").textContent = "Tarayıcı depolama izni gerekli.";
+      }
+    }
+    function render(choice) {
+      const data = read(),
+        hours = Array.from({ length: 12 }, (_, i) => 12 + i + ":00");
+      selected = choice && !data[choice] ? choice : hours.find((h) => !data[h]);
+      $("#count").textContent =
+        12 - Object.keys(data).length + " / 12 BOŞ SEANS";
+      $("#grid").replaceChildren();
+      $("#list").replaceChildren();
+      $("output").textContent = "";
+      for (const h of hours) {
+        const b = document.createElement("button");
+        b.textContent = h;
+        b.disabled = !!data[h];
+        b.setAttribute("aria-pressed", h === selected);
+        const s = document.createElement("span");
+        s.textContent = data[h] ? "Dolu" : h === selected ? "Seçili" : "Müsait";
+        b.append(s);
+        b.onclick = () => render(h);
+        $("#grid").append(b);
+        if (data[h]) {
+          const row = document.createElement("article"),
+            cancel = document.createElement("button");
+          row.textContent = h + " · " + data[h];
+          cancel.textContent = "İptal et";
+          cancel.onclick = () => {
+            if (confirm(h + " rezervasyonu iptal edilsin mi?")) {
+              const fresh = read();
+              if (fresh[h] === data[h]) {
+                delete fresh[h];
+                save(fresh, "Rezervasyon iptal edildi.");
+              } else render();
+            }
+          };
+          row.append(cancel);
+          $("#list").append(row);
+        }
+      }
+      if (!Object.keys(data).length)
+        $("#list").textContent = "Bu saha için henüz kayıt yok.";
+      $("#hour").textContent = selected || "Tüm seanslar dolu";
+      $("form button").disabled = !selected || !day.validity.valid;
+    }
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      const data = read();
+      if (!team.value.trim() || !day.validity.valid || !selected) return;
+      if (data[selected]) {
+        render();
+        $("output").textContent = "Seans doldu. Yeni bir saat seç.";
+        return;
+      }
+      data[selected] = team.value.trim();
+      save(data, selected + " kaydedildi.");
+      team.value = "";
+    };
+    pitch.onchange = day.oninput = () => render();
+    render();
+  </script>
+</html>
