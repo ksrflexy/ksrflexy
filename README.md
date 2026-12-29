@@ -8,20 +8,22 @@ Windows için masaüstü araçları, ASP.NET Core ile web uygulamaları gelişti
 
 ## Windows uygulamalarım
 
-Altı bağımsız C# ve WinForms projesi. Her uygulamanın kendi kaynak kodu, ekran görüntüsü ve indirilebilir paketi var.
+| [FocusIsland ↗](https://github.com/ksrflexy/FocusIsland) | [GameShelf ↗](https://github.com/ksrflexy/GameShelf) |
+| :--- | :--- |
+| [![FocusIsland · Örnek ekran](https://raw.githubusercontent.com/ksrflexy/FocusIsland/main/preview.png)](https://github.com/ksrflexy/FocusIsland) | [![GameShelf · Örnek ekran](https://raw.githubusercontent.com/ksrflexy/GameShelf/main/preview.png)](https://github.com/ksrflexy/GameShelf) |
+
+Her uygulamanın kendi GitHub deposu var. Proje adına tıklayarak kaynak kodunu inceleyebilir, hata bildirebilir veya **Star** ile projeyi kaydedebilirsin.
 
 | Proje | Ne yapar? | Windows x64 |
 | :-- | :-- | :-- |
-| [Auralis](./Windows/Auralis) | Mikrofonda iki saniyelik ortam örneğiyle sabit gürültüyü azalt. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/Auralis/Auralis-win-x64.zip) |
-| [PixelMint](./Windows/PixelMint) | JPG veya PNG görsellerin arka planını yerel yapay zekâyla kaldır. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/PixelMint/PixelMint-win-x64.zip) |
-| [GameShelf](./Windows/GameShelf) | Steam, Epic Games ve kendi eklediğin oyunları tek listede ara. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/GameShelf/GameShelf-win-x64.zip) |
-| [SaveHaven](./Windows/SaveHaven) | Oyun kayıtlarını sürümlü ZIP dosyalarına yedekle. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/SaveHaven/SaveHaven-win-x64.zip) |
-| [FocusIsland](./Windows/FocusIsland) | Odağını korurken müziği ve süreyi yüzen panelden yönet. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/FocusIsland/FocusIsland-win-x64.zip) |
-| [Glassora](./Windows/Glassora) | Masaüstünü renkli, saydam bir saat ve kısayol çubuğuyla düzenle. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/Glassora/Glassora-win-x64.zip) |
+| **[FocusIsland](https://github.com/ksrflexy/FocusIsland)** | Yüzen panelde odak süresini ve müziği yönetir. | [ZIP indir](https://github.com/ksrflexy/FocusIsland/releases/download/v0.1.0/FocusIsland-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/FocusIsland/releases/download/v0.1.0/SHA256SUMS.txt) |
+| **[GameShelf](https://github.com/ksrflexy/GameShelf)** | Steam, Epic Games ve yerel oyunları tek listede toplar. | [ZIP indir](https://github.com/ksrflexy/GameShelf/releases/download/v0.1.0/GameShelf-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/GameShelf/releases/download/v0.1.0/SHA256SUMS.txt) |
+| **[PixelMint](https://github.com/ksrflexy/PixelMint)** | Fotoğrafın arka planını bilgisayarda kaldırır ve şeffaf PNG kaydeder. | [ZIP indir](https://github.com/ksrflexy/PixelMint/releases/download/v0.1.0/PixelMint-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/PixelMint/releases/download/v0.1.0/SHA256SUMS.txt) |
+| **[Auralis](https://github.com/ksrflexy/Auralis)** | Mikrofondaki sabit gürültüyü iki saniyelik ortam örneğiyle azaltır. | [ZIP indir](https://github.com/ksrflexy/Auralis/releases/download/v0.1.0/Auralis-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/Auralis/releases/download/v0.1.0/SHA256SUMS.txt) |
+| **[SaveHaven](https://github.com/ksrflexy/SaveHaven)** | Oyun kayıtlarını sürümlü ZIP dosyalarına yedekler. | [ZIP indir](https://github.com/ksrflexy/SaveHaven/releases/download/v0.1.0/SaveHaven-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/SaveHaven/releases/download/v0.1.0/SHA256SUMS.txt) |
+| **[Glassora](https://github.com/ksrflexy/Glassora)** | Masaüstüne saydam saat ve kısayol çubuğu ekler. | [ZIP indir](https://github.com/ksrflexy/Glassora/releases/download/v0.1.0/Glassora-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/Glassora/releases/download/v0.1.0/SHA256SUMS.txt) |
 
-[![FocusIsland odak sayacı · örnek görünüm](./Windows/FocusIsland/preview.png)](./Windows/FocusIsland)
-
-<sub>0.1.0 ön sürümleri · Türkçe ve İngilizce · .NET Framework 4.8 · İmzasız · <a href="./Windows/SHA256SUMS.txt">SHA-256</a> · Gerçek Windows cihazlarında test bekliyor.</sub>
+<sub>0.1.0 ön sürümleri · Türkçe ve İngilizce · .NET Framework 4.8 · İmzasız · Görseller örnek veriler içerir.</sub>
 
 ## [Ziptiko · Windows için 9 taşınabilir araç ↗](https://github.com/ksrflexy/Ziptiko)
 
