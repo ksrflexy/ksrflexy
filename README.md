@@ -6,18 +6,21 @@ Windows için masaüstü araçları, ASP.NET Core ile web uygulamaları gelişti
 
 `C#`  `.NET`  `WinForms`  `ASP.NET Core MVC`  `SQL Server`  `JavaScript`
 
-## [Flexy Desktop ↗](https://github.com/ksrflexy/Flexy-Desktop)
+## [Ziptiko ↗](https://ziptiko.intactraven128.chatgpt.site)
 
-Windows için dokuz bağımsız araç. Yeni eklediğim iki projede ağ iletişimi ve dosya aktarımı üzerine çalıştım.
+Windows için C# ve WinForms ile geliştirdiğim dokuz taşınabilir araç. Hepsi Türkçe ve İngilizce çalışıyor. Her birini ayrı ayrı kullanabilirsin.
 
-- [Flexy Connect](https://github.com/ksrflexy/Flexy-Desktop/blob/main/src/Connect.cs) ile aynı ağdaki iki bilgisayar arasında dosya aktarabilirsin. Uygulama alıcının onayını alır ve dosyayı kaydetmeden önce bütünlüğünü kontrol eder.
-- [Flexy API Studio](https://github.com/ksrflexy/Flexy-Desktop/blob/main/src/ApiStudio.cs) ile yerel bir ASP.NET Core API’sine istek gönderip JSON yanıtını, başlıkları ve yanıt süresini inceleyebilirsin.
+**[Araçları incele](https://ziptiko.intactraven128.chatgpt.site)** &nbsp; · &nbsp; **[Tümünü indir · Windows x64 ZIP](https://github.com/ksrflexy/Flexy-Desktop/raw/29e236769061c40cd821ce4a7372ac66d30e0d72/downloads/Ziptiko-Windows-x64.zip)** &nbsp; · &nbsp; [GitHub deposu](https://github.com/ksrflexy/Flexy-Desktop) &nbsp; · &nbsp; [Türkçe rehber](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/TR.md)
 
-[![Flexy Monitor • örnek verilerle performans ekranı](https://raw.githubusercontent.com/ksrflexy/Flexy-Desktop/main/docs/Monitor.png)](https://github.com/ksrflexy/Flexy-Desktop)
+[![Ziptiko Atlas · Örnek bir klasördeki disk kullanımını gösteren Flexy Space ekranı](https://raw.githubusercontent.com/ksrflexy/Flexy-Desktop/main/docs/Space.png)](https://ziptiko.intactraven128.chatgpt.site/atlas/)
 
-**[Windows x64 paketini indir](https://github.com/ksrflexy/Flexy-Desktop/raw/refs/heads/main/downloads/Flexy-Desktop-Windows-x64.zip)** &nbsp; · &nbsp; [Tek tek indir](https://github.com/ksrflexy/Flexy-Desktop#pick-a-tool) &nbsp; · &nbsp; [Türkçe rehber](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/TR.md) &nbsp; · &nbsp; [Kaynak kod](https://github.com/ksrflexy/Flexy-Desktop/tree/main/src)
+- [Atlas](https://ziptiko.intactraven128.chatgpt.site/atlas/) ile en fazla yer kaplayan klasörleri renkli bir haritada bul ve en büyük 100 dosyayı CSV’ye aktar.
+- [Relay](https://ziptiko.intactraven128.chatgpt.site/relay/) ile aynı özel ağdaki iki bilgisayar arasında dosya gönder. Alıcı aktarımı onaylar, uygulama dosya bütünlüğünü kontrol eder.
+- [Trace](https://ziptiko.intactraven128.chatgpt.site/trace/) ile yerel bir ASP.NET Core API’sine istek gönder, JSON yanıtını ve yanıt süresini incele.
 
-<sub>0.9.0 ön sürümü · Windows 10/11 x64 · .NET Framework 4.8 · İmzasız · Görsel örnek veriler içerir.</sub>
+[Pulse · Sistem izleme](https://ziptiko.intactraven128.chatgpt.site/pulse/) &nbsp; · &nbsp; [Orbit · Kısayol çubuğu](https://ziptiko.intactraven128.chatgpt.site/orbit/) &nbsp; · &nbsp; [Wave · Ses mikseri](https://ziptiko.intactraven128.chatgpt.site/wave/) &nbsp; · &nbsp; [Lens · Arama](https://ziptiko.intactraven128.chatgpt.site/lens/) &nbsp; · &nbsp; [Gauge · RAM kullanımı](https://ziptiko.intactraven128.chatgpt.site/gauge/) &nbsp; · &nbsp; [Sweep · Dosya temizliği](https://ziptiko.intactraven128.chatgpt.site/sweep/)
+
+<sub>Windows 10/11 x64 · .NET Framework 4.8 · İmzasız 0.9.0 ön sürümü · EXE’ler ve ekran görüntüleri Flexy adını taşır. Görselde örnek veriler kullanıldı. <a href="https://github.com/ksrflexy/Flexy-Desktop/blob/main/downloads/Ziptiko-SHA256.txt">SHA-256</a></sub>
 
 ## Web demoları
 
