@@ -1,0 +1,33 @@
+name: Windows desktop checks
+on:
+  push:
+    branches: [main]
+    paths: ['Windows/**', '.github/workflows/windows-previews.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify downloads, rebuild and run self-tests
+        shell: pwsh
+        working-directory: Windows
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($line in Get-Content SHA256SUMS.txt) {
+            $hash, $file = $line -split '  ', 2
+            if ((Get-FileHash $file).Hash -ne $hash) { throw "Mismatch for $file" }
+          }
+          foreach ($app in @('Auralis','PixelMint','GameShelf','SaveHaven','FocusIsland','Glassora')) {
+            dotnet build "$app/$app.csproj" -c Release
+            if ($LASTEXITCODE -ne 0) { throw "$app failed to build" }
+            $proc = Start-Process "$app/bin/Release/net48/$app.exe" -ArgumentList '--test' -PassThru
+            if (!$proc.WaitForExit(45000)) { $proc.Kill(); throw "$app timed out" }
+            if ($proc.ExitCode -ne 0) { throw "$app failed checks" }
+            Write-Host "$app passed"
+          }
