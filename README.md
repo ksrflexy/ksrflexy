@@ -6,21 +6,38 @@ Windows için masaüstü araçları, ASP.NET Core ile web uygulamaları gelişti
 
 `C#`  `.NET`  `WinForms`  `ASP.NET Core MVC`  `SQL Server`  `JavaScript`
 
-## [Ziptiko · Windows için 9 taşınabilir araç ↗](https://github.com/ksrflexy/Flexy-Desktop)
+## Windows uygulamalarım
+
+Altı bağımsız C# ve WinForms projesi. Her uygulamanın kendi kaynak kodu, ekran görüntüsü ve indirilebilir paketi var.
+
+| Proje | Ne yapar? | Windows x64 |
+| :-- | :-- | :-- |
+| [Auralis](./Windows/Auralis) | Mikrofonda iki saniyelik ortam örneğiyle sabit gürültüyü azalt. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/Auralis/Auralis-win-x64.zip) |
+| [PixelMint](./Windows/PixelMint) | JPG veya PNG görsellerin arka planını yerel yapay zekâyla kaldır. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/PixelMint/PixelMint-win-x64.zip) |
+| [GameShelf](./Windows/GameShelf) | Steam, Epic Games ve kendi eklediğin oyunları tek listede ara. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/GameShelf/GameShelf-win-x64.zip) |
+| [SaveHaven](./Windows/SaveHaven) | Oyun kayıtlarını sürümlü ZIP dosyalarına yedekle. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/SaveHaven/SaveHaven-win-x64.zip) |
+| [FocusIsland](./Windows/FocusIsland) | Odağını korurken müziği ve süreyi yüzen panelden yönet. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/FocusIsland/FocusIsland-win-x64.zip) |
+| [Glassora](./Windows/Glassora) | Masaüstünü renkli, saydam bir saat ve kısayol çubuğuyla düzenle. | [ZIP indir](https://github.com/ksrflexy/ksrflexy/raw/refs/heads/main/Windows/Glassora/Glassora-win-x64.zip) |
+
+[![FocusIsland odak sayacı · örnek görünüm](./Windows/FocusIsland/preview.png)](./Windows/FocusIsland)
+
+<sub>0.1.0 ön sürümleri · Türkçe ve İngilizce · .NET Framework 4.8 · İmzasız · <a href="./Windows/SHA256SUMS.txt">SHA-256</a> · Gerçek Windows cihazlarında test bekliyor.</sub>
+
+## [Ziptiko · Windows için 9 taşınabilir araç ↗](https://github.com/ksrflexy/Ziptiko)
 
 Ziptiko’yu C# ve WinForms ile geliştirdim. Tüm araçlar Türkçe ve İngilizce çalışıyor. Her birini ayrı ayrı kullanabilirsin.
 
-**[GitHub’da incele](https://github.com/ksrflexy/Flexy-Desktop)** &nbsp; · &nbsp; **[Tümünü indir · Windows x64 ZIP](https://github.com/ksrflexy/Flexy-Desktop/raw/29e236769061c40cd821ce4a7372ac66d30e0d72/downloads/Ziptiko-Windows-x64.zip)** &nbsp; · &nbsp; [Tek tek indir](https://github.com/ksrflexy/Flexy-Desktop#pick-a-tool) &nbsp; · &nbsp; [Türkçe rehber](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/TR.md)
+**[GitHub’da incele](https://github.com/ksrflexy/Ziptiko)** &nbsp; · &nbsp; **[Tümünü indir · Windows x64 ZIP](https://github.com/ksrflexy/Ziptiko/raw/29e236769061c40cd821ce4a7372ac66d30e0d72/downloads/Ziptiko-Windows-x64.zip)** &nbsp; · &nbsp; [Tek tek indir](https://github.com/ksrflexy/Ziptiko#pick-a-tool) &nbsp; · &nbsp; [Türkçe rehber](https://github.com/ksrflexy/Ziptiko/blob/main/docs/TR.md)
 
-[![Ziptiko Atlas · Örnek bir klasördeki disk kullanımını gösteren Flexy Space ekranı](https://raw.githubusercontent.com/ksrflexy/Flexy-Desktop/main/docs/Space.png)](https://github.com/ksrflexy/Flexy-Desktop)
+[![Ziptiko Atlas · Örnek bir klasördeki disk kullanımını gösteren Flexy Space ekranı](https://raw.githubusercontent.com/ksrflexy/Ziptiko/main/docs/Space.png)](https://github.com/ksrflexy/Ziptiko)
 
-- [Atlas](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Space.txt) ile en fazla yer kaplayan klasörleri renkli bir haritada bul ve en büyük 100 dosyayı CSV’ye aktar.
-- [Relay](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Connect.txt) ile aynı özel ağdaki iki bilgisayar arasında dosya gönder. Alıcı aktarımı onaylar, uygulama dosya bütünlüğünü kontrol eder.
-- [Trace](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/ApiStudio.txt) ile yerel bir ASP.NET Core API’sine istek gönder, JSON yanıtını ve yanıt süresini incele.
+- [Atlas](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Space.txt) ile en fazla yer kaplayan klasörleri renkli bir haritada bul ve en büyük 100 dosyayı CSV’ye aktar.
+- [Relay](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Connect.txt) ile aynı özel ağdaki iki bilgisayar arasında dosya gönder. Alıcı aktarımı onaylar, uygulama dosya bütünlüğünü kontrol eder.
+- [Trace](https://github.com/ksrflexy/Ziptiko/blob/main/docs/ApiStudio.txt) ile yerel bir ASP.NET Core API’sine istek gönder, JSON yanıtını ve yanıt süresini incele.
 
-[Pulse · Sistem izleme](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Monitor.txt) &nbsp; · &nbsp; [Orbit · Kısayol çubuğu](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Dock.txt) &nbsp; · &nbsp; [Wave · Ses mikseri](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Audio.txt) &nbsp; · &nbsp; [Lens · Arama](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Launcher.txt) &nbsp; · &nbsp; [Gauge · RAM kullanımı](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Memory.txt) &nbsp; · &nbsp; [Sweep · Dosya temizliği](https://github.com/ksrflexy/Flexy-Desktop/blob/main/docs/Cleaner.txt)
+[Pulse · Sistem izleme](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Monitor.txt) &nbsp; · &nbsp; [Orbit · Kısayol çubuğu](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Dock.txt) &nbsp; · &nbsp; [Wave · Ses mikseri](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Audio.txt) &nbsp; · &nbsp; [Lens · Arama](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Launcher.txt) &nbsp; · &nbsp; [Gauge · RAM kullanımı](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Memory.txt) &nbsp; · &nbsp; [Sweep · Dosya temizliği](https://github.com/ksrflexy/Ziptiko/blob/main/docs/Cleaner.txt)
 
-<sub>Windows 10/11 x64 · .NET Framework 4.8 · İmzasız 0.9.0 ön sürümü · EXE’ler ve ekran görüntüleri Flexy adını taşır. Görselde örnek veriler kullanıldı. <a href="https://github.com/ksrflexy/Flexy-Desktop/blob/main/downloads/Ziptiko-SHA256.txt">SHA-256</a></sub>
+<sub>Windows 10/11 x64 · .NET Framework 4.8 · İmzasız 0.9.0 ön sürümü · EXE’ler ve ekran görüntüleri Flexy adını taşır. Görselde örnek veriler kullanıldı. <a href="https://github.com/ksrflexy/Ziptiko/blob/main/downloads/Ziptiko-SHA256.txt">SHA-256</a></sub>
 
 ## Web demoları
 
