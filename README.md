@@ -16,7 +16,7 @@ Her uygulamanın kendi GitHub deposu var. Proje adına tıklayarak kaynak kodunu
 
 | Proje | Ne yapar? | Windows x64 |
 | :-- | :-- | :-- |
-| **[FocusIsland](https://github.com/ksrflexy/FocusIsland)** | Genişleyen panelde odak süresini, albüm kapağını ve ses seviyesini gösterir. | [ZIP indir](https://github.com/ksrflexy/FocusIsland/releases/download/v0.2.0/FocusIsland-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/FocusIsland/releases/download/v0.2.0/SHA256SUMS.txt) |
+| **[FocusIsland](https://github.com/ksrflexy/FocusIsland)** | Genişleyen panelde odak süresini, albüm kapağını ve ses seviyesini gösterir. | [ZIP indir](https://github.com/ksrflexy/FocusIsland/releases/download/v0.2.1/FocusIsland-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/FocusIsland/releases/download/v0.2.1/SHA256SUMS.txt) |
 | **[GameShelf](https://github.com/ksrflexy/GameShelf)** | Steam, Epic Games ve yerel oyunları tek listede toplar. | [ZIP indir](https://github.com/ksrflexy/GameShelf/releases/download/v0.1.0/GameShelf-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/GameShelf/releases/download/v0.1.0/SHA256SUMS.txt) |
 | **[PixelMint](https://github.com/ksrflexy/PixelMint)** | Fotoğrafın arka planını bilgisayarda kaldırır ve şeffaf PNG kaydeder. | [ZIP indir](https://github.com/ksrflexy/PixelMint/releases/download/v0.1.0/PixelMint-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/PixelMint/releases/download/v0.1.0/SHA256SUMS.txt) |
 | **[Auralis](https://github.com/ksrflexy/Auralis)** | Mikrofondaki sabit gürültüyü iki saniyelik ortam örneğiyle azaltır. | [ZIP indir](https://github.com/ksrflexy/Auralis/releases/download/v0.1.0/Auralis-win-x64.zip) · [SHA-256](https://github.com/ksrflexy/Auralis/releases/download/v0.1.0/SHA256SUMS.txt) |
